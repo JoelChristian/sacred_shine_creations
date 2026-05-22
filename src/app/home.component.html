@@ -1,0 +1,50 @@
+<section class="home-hero">
+  <div class="hero-brand">
+    <div class="logo-shell">
+      <img
+        src="/rose_logo.png"
+        alt="Rose logo"
+      />
+    </div>
+    <div class="hero-text">
+      <p class="hero-label">Luxury handcrafted earrings</p>
+      <h1>Sacred Shine</h1>
+      <p class="hero-description">
+        Discover elegant earrings designed to make every moment glow.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="product-section">
+  <div class="section-heading">
+    <h2>Our Collection</h2>
+    <p>Choose from the latest pieces—each curated with sparkle and style.</p>
+  </div>
+
+  <div class="product-grid">
+    <article class="product-card" *ngFor="let product of products">
+      <div class="product-image">
+        <img [src]="product.image" [alt]="product.name" />
+        <span class="tag" [class.sold-out]="product.soldOut">
+          {{ product.soldOut ? 'Sold Out' : 'Available' }}
+        </span>
+      </div>
+
+      <div class="product-details">
+        <h3>{{ product.name }}</h3>
+        <div class="price-row">
+          <span class="selling">{{ product.sellingPrice }}</span>
+          <span class="original">{{ product.originalPrice }}</span>
+        </div>
+        <button
+          type="button"
+          [disabled]="product.soldOut || isAdded(product)"
+          (click)="addToCart(product)"
+        >
+          {{ product.soldOut ? 'Sold Out' : isAdded(product) ? 'Added' : 'Add to Cart' }}
+        </button>
+      </div>
+    </article>
+  </div>
+</section>

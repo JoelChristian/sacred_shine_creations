@@ -1,12 +1,26 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { CartService } from './cart.service';
+import { CartSidebarComponent } from './cart-sidebar.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, CartSidebarComponent],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css'],
 })
 export class App {
-  protected readonly title = signal('sacred_shine');
+  cartOpen = signal(false);
+
+  constructor(public cart: CartService) {}
+
+  toggleCart() {
+    this.cartOpen.update((value) => !value);
+  }
+
+  closeCart() {
+    this.cartOpen.set(false);
+  }
 }

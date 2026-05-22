@@ -1,0 +1,23 @@
+<section class="contact-page">
+  <div class="contact-panel">
+    <div class="contact-copy">
+      <p class="section-label">Contact Us</p>
+      <h2>Leave a message</h2>
+      <p>
+        Have questions about our collection? Fill out the form and our team will
+        reach out shortly.
+      </p>
+    </div>
+
+    <form class="contact-form" (submit)="submitForm()">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea rows="6" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <p class="success-message" *ngIf="submitted">
+      Thank you for reaching out. We will respond shortly.
+    </p>
+  </div>
+</section>

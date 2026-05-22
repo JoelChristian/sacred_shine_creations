@@ -1,0 +1,153 @@
+:host {
+  display: block;
+  padding: 32px 24px 48px;
+  font-family: 'Georgia', 'Garamond', serif;
+}
+
+.contact-page {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.contact-panel {
+  display: grid;
+  gap: 32px;
+  background: #fff;
+  padding: 36px;
+  border-radius: 28px;
+  box-shadow: 0 20px 45px rgba(139, 90, 60, 0.08);
+}
+
+.section-label {
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: #a0573d;
+  font-weight: 700;
+  margin-bottom: 10px;
+  font-size: clamp(0.75rem, 2vw, 0.95rem);
+}
+
+.contact-panel h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+  font-family: 'Georgia', serif;
+  color: #8b5a3c;
+}
+
+.contact-panel p {
+  max-width: 640px;
+  line-height: 1.8;
+  color: #5b4839;
+  font-family: 'Georgia', serif;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+}
+
+.contact-form {
+  display: grid;
+  gap: 18px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid #d4c0b0;
+  border-radius: 16px;
+  padding: 16px 18px;
+  font-size: 1rem;
+  color: #3d2817;
+  font-family: 'Georgia', serif;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+.contact-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.contact-form button {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  background: #a0573d;
+  color: white;
+  padding: 14px 26px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Georgia', serif;
+  min-height: 44px;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  transition: opacity 120ms ease;
+}
+
+.contact-form button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.contact-form button:active:not(:disabled) {
+  opacity: 0.8;
+}
+
+.success-message {
+  margin: 0;
+  color: #2e7d32;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  :host {
+    padding: 24px 16px 40px;
+  }
+
+  .contact-panel {
+    padding: 24px;
+    gap: 24px;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  :host {
+    padding: 16px 12px 32px;
+  }
+
+  .contact-panel {
+    padding: 16px;
+    gap: 20px;
+    border-radius: 16px;
+  }
+
+  .contact-panel h2 {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    margin: 0 0 8px;
+  }
+
+  .contact-panel p {
+    font-size: 0.95rem;
+  }
+
+  .contact-form {
+    gap: 14px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 16px;
+  }
+
+  .contact-form textarea {
+    min-height: 100px;
+  }
+}
+
+@media (max-width: 320px) {
+  :host {
+    padding: 12px 8px 24px;
+  }
+
+  .contact-panel {
+    padding: 12px;
+  }
+}

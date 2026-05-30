@@ -1,4 +1,7 @@
 <div class="cart-container">
+  <!-- Close Button (always visible, top-right) -->
+  <button class="close-btn" type="button" (click)="closeSidebar()">✕</button>
+
   <!-- Cart Items View -->
   <div class="cart-view" *ngIf="checkoutStep === 'cart'">
     <div class="cart-header">
@@ -32,6 +35,10 @@
       <div class="empty-cart">
         <p>Your cart is empty</p>
         <p class="empty-hint">Add items to get started!</p>
+        <!-- Back to Home button for mobile -->
+        <button class="back-home-btn" type="button" (click)="backToHome()">
+          ← Back to Home
+        </button>
       </div>
     </ng-template>
 
@@ -42,15 +49,18 @@
       </div>
       <div class="summary-row">
         <span>Shipping</span>
-        <span>₹99</span>
+        <span>Free all over India</span>
       </div>
       <div class="summary-row total">
         <span>Total</span>
-        <span>₹{{ cart.totalPrice() + 99 }}</span>
+        <span>₹{{ cart.totalPrice() }}</span>
       </div>
-      <button class="checkout-btn" (click)="goToCheckout()" type="button">
+      <div class="summary-row total">
+        <span>As we are in process to enable payment gateway, Please take screenshots of the product and DM us on Instagram @sacred_shine_creations. Will deliver it your doorstep.</span>
+      </div>
+      <!-- <button class="checkout-btn" (click)="goToCheckout()" type="button">
         Proceed to Checkout
-      </button>
+      </button> -->
     </div>
   </div>
 

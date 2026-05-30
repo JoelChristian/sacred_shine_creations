@@ -24,7 +24,10 @@
 
 <!-- Cart Sidebar Panel -->
 <div class="cart-sidebar" [class.open]="cartOpen()">
-  <app-cart-sidebar></app-cart-sidebar>
+  <app-cart-sidebar
+    *ngIf="cartOpen()"
+    (close)="closeCart()"
+  ></app-cart-sidebar>
 </div>
 
 <footer class="app-footer">
